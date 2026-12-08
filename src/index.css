@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #F7F6F2;
+  --bg-card: #FFFFFF;
+  --ink: #141414;
+  --ink-secondary: #404040;
+  --ink-muted: #666666;
+  --cobalt: #2A57D8;
+  --cobalt-dark: #1E44B8;
+  --border-subtle: #E2DFD7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.font-display-cutout {
+  font-family: 'Archivo Black', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-editorial-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-space {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Subtle tactile paper texture */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Outlined PROJECTS display text */
+.projects-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #CBC9C2;
+  paint-order: stroke fill;
+}
+
+@media (min-width: 768px) {
+  .projects-outline {
+    -webkit-text-stroke: 2px #CBC9C2;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFECE5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4C0B5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2A57D8;
+}

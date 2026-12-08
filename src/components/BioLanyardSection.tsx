@@ -330,13 +330,13 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.45, delay: 0.18 }}
-                className="md:col-span-4 md:pl-5 flex flex-col justify-between gap-5"
+                className="md:col-span-4 md:pl-5 flex flex-col gap-4"
               >
                 <div>
-                  <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-3.5">
+                  <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-3">
                     CONTACT
                   </h3>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-2">
                     {CONTACT_LINKS.map((link) => (
                       <li key={link.id} className="flex items-center gap-2 text-[11.5px]">
                         {link.id === 'github' && (
@@ -382,8 +382,8 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                   </ul>
                 </div>
 
-                {/* TOOLKIT Row */}
-                <div>
+                {/* TOOLKIT Row — positioned cleanly right after Contact */}
+                <div className="pt-2.5 border-t border-[#E6E3DA]">
                   <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-1.5">
                     TOOLKIT
                   </h3>

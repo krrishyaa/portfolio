@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { Snowflake } from 'lucide-react';
 import { HeroSection } from './components/HeroSection';
 import { BioLanyardSection } from './components/BioLanyardSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { FoxTrack } from './components/FoxTrack';
 import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { ResumeModal } from './components/ResumeModal';
+import { WinterAtmosphere } from './components/WinterAtmosphere';
 import { PROJECTS, type ProjectItem } from './data/portfolioData';
 
 type SectionId = 'hero' | 'about' | 'projects' | 'case-studies';
@@ -20,6 +22,7 @@ export function App() {
   const [activeProjectId, setActiveProjectId] = useState<string>(PROJECTS[0].id);
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [winterEnabled, setWinterEnabled] = useState(true);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -53,28 +56,50 @@ export function App() {
 
   return (
     <div className="min-h-screen w-full bg-[#F7F6F2] paper-grain text-[#141414] relative selection:bg-[#2A57D8] selection:text-white">
-      {/* Minimal Floating Anchor Nav */}
+      {/* Minimalistic Winter Snowfall & Top Frost Sheen */}
+      <WinterAtmosphere enabled={winterEnabled} />
+
+      {/* Minimal Floating Anchor Nav + Winter Mode Toggle */}
       <nav
         aria-label="Primary sections"
-        className="fixed top-4 right-4 sm:right-6 z-40 hidden sm:flex items-center gap-1 rounded-full bg-white/85 backdrop-blur-md border border-[#E2DFD7] px-2 py-1 shadow-xs text-[11px] font-semibold text-[#444444]"
+        className="fixed top-4 right-4 sm:right-6 z-40 flex items-center gap-1 rounded-full bg-white/85 backdrop-blur-md border border-[#E2DFD7] px-2 py-1 shadow-xs text-[11px] font-semibold text-[#444444]"
       >
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeSection === item.id;
-          return (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={() => setActiveSection(item.id)}
-              className={`px-2.5 py-1 rounded-full transition-colors ${
-                isActive
-                  ? 'bg-[#2A57D8]/12 text-[#2A57D8] font-bold'
-                  : 'hover:bg-[#F0EFE9] hover:text-[#141414]'
-              }`}
-            >
-              {item.label}
-            </a>
-          );
-        })}
+        <div className="hidden sm:flex items-center gap-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setActiveSection(item.id)}
+                className={`px-2.5 py-1 rounded-full transition-colors ${
+                  isActive
+                    ? 'bg-[#2A57D8]/12 text-[#2A57D8] font-bold'
+                    : 'hover:bg-[#F0EFE9] hover:text-[#141414]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <span className="h-3.5 w-px bg-[#E2DFD7] mx-0.5" aria-hidden="true" />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setWinterEnabled((w) => !w)}
+          aria-pressed={winterEnabled}
+          title={winterEnabled ? 'Disable winter effect' : 'Enable winter effect'}
+          aria-label="Toggle winter atmosphere"
+          className={`inline-flex items-center gap-1 px-2 py-1 rounded-full transition-colors cursor-pointer ${
+            winterEnabled
+              ? 'bg-[#E8F0FE] text-[#2A57D8] font-bold'
+              : 'text-[#6B7280] hover:bg-[#F0EFE9] hover:text-[#141414]'
+          }`}
+        >
+          <Snowflake className={`w-3.5 h-3.5 ${winterEnabled ? 'animate-[spin_9s_linear_infinite]' : ''}`} />
+          <span className="hidden md:inline text-[10px]">Winter</span>
+        </button>
       </nav>
 
       <main>
@@ -90,10 +115,10 @@ export function App() {
           onSelectProject={handleSelectProject}
         />
 
-        {/* Dedicated Walking Track for the Sunflower Fox Below Project Descriptions */}
-        <FoxTrack />
+        {/* Dedicated Walking Track for the Articulated Sunflower Fox */}
+        <FoxTrack winterEnabled={winterEnabled} />
 
-        {/* Detailed Case Studies & Hackathon Highlights Below Frame 3 */}
+        {/* Detailed Case Studies, Hackathons & Bottom Contacts */}
         <CaseStudiesSection
           activeProjectId={activeProjectId}
           onSelectProject={(p) => setActiveProjectId(p.id)}

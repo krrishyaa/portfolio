@@ -1,4 +1,4 @@
-# Krrish — Software Engineer | Portfolio '26
+# Krrish — Software Engineer | Portfolio '21
 
 An interactive, single-page scrollable portfolio built with **React**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. Designed around a clean editorial off-white & cobalt-blue aesthetic with physics-driven UI details, bespoke illustrations, and interactive project case studies.
 
@@ -8,7 +8,7 @@ An interactive, single-page scrollable portfolio built with **React**, **TypeScr
 
 - **Frame 1 — Playful Cut-Out Hero (`src/components/HeroSection.tsx`)**
   - Tilted `PORTFOLIO` cut-out typography with letter-by-letter spring bounce on load and hover micro-animations.
-  - Layered cobalt `'26` badge, `KRRISH` serif accent, and chest-cropped character illustration with scroll parallax.
+  - Layered cobalt `'21` badge, `KRRISH` serif accent, and chest-cropped character illustration with scroll parallax.
 - **Frame 2 — 3D Swinging Lanyard ID Badge & Resume Grid (`src/components/BioLanyardSection.tsx`)**
   - Full hanging cobalt lanyard with frosted PVC badge sleeve (`KRRISH // SOFTWARE DEV`), scroll-velocity pendulum sway, interactive 3D mouse tilt, and specular glare sheen.
   - Client-side PDF generator (`src/utils/generateResumePdf.ts`) downloading `Krrish_Resume.pdf`, paired with an accessible Resume Preview modal (`src/components/ResumeModal.tsx`).
@@ -62,3 +62,4 @@ Each iteration is tagged in Git so any milestone can be inspected or checked out
 - **`v4.5`** — Removed the boxed path border so the snow trail blended seamlessly into the `#F7F6F2` canvas, restored hover-to-sit, looped continuous golden musical notes + prancing dance-walk until song completion, and resolved Framer Motion WAAPI exit errors.
 - **`v4.6`** — Removed the dotted trajectory line, built a feathered winter twilight forest backdrop (`SnowSceneBackdrop`) with a glowing amber lantern, and integrated the trimmed `6.8s` custom melodic audio (`/assets/fox-sing.mp3`).
 - **`v4.7`** — Scaled desktop layout natively to match `110%` Chrome browser proportions at `100%` zoom (`17.6px` root size on desktop & expanded containers), shifted **Architecture & Case Studies** upwards closer beneath the snow scene, and refined page-wide contrast and lighting.
+- **`v4.8`** — Updated portfolio `'26` branding badge, page title, and footer to `'21`, pushed to GitHub, and deployed to Vercel (`https://iamkrrish.vercel.app`).

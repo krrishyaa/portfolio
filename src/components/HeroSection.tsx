@@ -117,7 +117,7 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-8 flex-1 flex flex-col justify-end">
         <div className="relative flex flex-col items-center w-full">
-          {/* '26 badge tucked above OLi */}
+          {/* '21 badge tucked above OLi */}
           <motion.div
             initial={{ opacity: 0, y: -22, scale: 0.72 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -130,7 +130,7 @@ export function HeroSection() {
             className="w-full flex justify-end pr-[14%] sm:pr-[18%] md:pr-[21%] -mb-2 sm:-mb-5 z-20"
           >
             <span className="font-space font-extrabold text-[#2452D6] text-[clamp(2.0rem,4.7vw,4.5rem)] tracking-tight leading-none">
-              &apos;26
+              &apos;21
             </span>
           </motion.div>
 

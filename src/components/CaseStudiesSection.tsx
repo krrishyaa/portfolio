@@ -293,7 +293,7 @@ export function CaseStudiesSection({
         <footer className="mt-8 pt-6 border-t border-[#E2DFD7] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#666666]">
           <p>
             Designed &amp; engineered by <strong className="text-[#141414]">Krrish</strong> &bull;
-            Portfolio &apos;26
+            Portfolio &apos;21
           </p>
           <button
             type="button"

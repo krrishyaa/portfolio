@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Snowflake } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { HeroSection } from './components/HeroSection';
 import { BioLanyardSection } from './components/BioLanyardSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { FoxTrack } from './components/FoxTrack';
 import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { ResumeModal } from './components/ResumeModal';
-import { WinterAtmosphere } from './components/WinterAtmosphere';
 import { PROJECTS, type ProjectItem } from './data/portfolioData';
+import { stopFoxAudio } from './utils/foxAudio';
 
 type SectionId = 'hero' | 'about' | 'projects' | 'case-studies';
 
@@ -22,7 +22,7 @@ export function App() {
   const [activeProjectId, setActiveProjectId] = useState<string>(PROJECTS[0].id);
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [winterEnabled, setWinterEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(true);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -54,12 +54,16 @@ export function App() {
     }
   };
 
+  const handleToggleSound = () => {
+    setSoundEnabled((prev) => {
+      if (prev) stopFoxAudio();
+      return !prev;
+    });
+  };
+
   return (
     <div className="min-h-screen w-full bg-[#F7F6F2] paper-grain text-[#141414] relative selection:bg-[#2A57D8] selection:text-white">
-      {/* Minimalistic Winter Snowfall & Top Frost Sheen */}
-      <WinterAtmosphere enabled={winterEnabled} />
-
-      {/* Minimal Floating Anchor Nav + Winter Mode Toggle */}
+      {/* Minimal Floating Anchor Nav + Sound Toggle */}
       <nav
         aria-label="Primary sections"
         className="fixed top-4 right-4 sm:right-6 z-40 flex items-center gap-1 rounded-full bg-white/85 backdrop-blur-md border border-[#E2DFD7] px-2 py-1 shadow-xs text-[11px] font-semibold text-[#444444]"
@@ -87,23 +91,29 @@ export function App() {
 
         <button
           type="button"
-          onClick={() => setWinterEnabled((w) => !w)}
-          aria-pressed={winterEnabled}
-          title={winterEnabled ? 'Disable winter effect' : 'Enable winter effect'}
-          aria-label="Toggle winter atmosphere"
+          onClick={handleToggleSound}
+          aria-pressed={soundEnabled}
+          title={soundEnabled ? 'Mute sound' : 'Unmute sound'}
+          aria-label="Toggle sound"
           className={`inline-flex items-center gap-1 px-2 py-1 rounded-full transition-colors cursor-pointer ${
-            winterEnabled
-              ? 'bg-[#E8F0FE] text-[#2A57D8] font-bold'
+            soundEnabled
+              ? 'bg-[#2A57D8]/12 text-[#2A57D8] font-bold'
               : 'text-[#6B7280] hover:bg-[#F0EFE9] hover:text-[#141414]'
           }`}
         >
-          <Snowflake className={`w-3.5 h-3.5 ${winterEnabled ? 'animate-[spin_9s_linear_infinite]' : ''}`} />
-          <span className="hidden md:inline text-[10px]">Winter</span>
+          {soundEnabled ? (
+            <Volume2 className="w-3.5 h-3.5" />
+          ) : (
+            <VolumeX className="w-3.5 h-3.5" />
+          )}
+          <span className="hidden md:inline text-[10px]">
+            {soundEnabled ? 'Sound' : 'Muted'}
+          </span>
         </button>
       </nav>
 
       <main>
-        {/* Frame 1: PORTFOLIO '26 + KRRISH + Illustrated Hero */}
+        {/* Frame 1: PORTFOLIO '26 + KRRISH + Illustrated Hero (v4.2) */}
         <HeroSection />
 
         {/* Frame 2: Hanging Lanyard ID Card + Download Resume + Bio / Experience / Skills / Contact + Toolkit */}
@@ -115,8 +125,8 @@ export function App() {
           onSelectProject={handleSelectProject}
         />
 
-        {/* Dedicated Walking Track for the Articulated Sunflower Fox */}
-        <FoxTrack winterEnabled={winterEnabled} />
+        {/* Snowy Walking Path for the Singing Sunflower Fox */}
+        <FoxTrack soundEnabled={soundEnabled} />
 
         {/* Detailed Case Studies, Hackathons & Bottom Contacts */}
         <CaseStudiesSection

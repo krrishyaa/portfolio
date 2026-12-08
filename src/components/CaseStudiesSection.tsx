@@ -46,8 +46,9 @@ export function CaseStudiesSection({
   };
 
   return (
-    <section id="case-studies" className="relative w-full pt-8 pb-16 sm:pt-12 sm:pb-20">
+    <section id="case-studies" className="relative w-full pt-10 pb-16 sm:pt-12 sm:pb-20">
       <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
+        <div className="w-full border-t border-[#E6E3DA] mb-10" />
         {/* Section Header + Switcher Pills */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
           <div>
@@ -222,7 +223,7 @@ export function CaseStudiesSection({
         {/* Clean Bottom Contact Strip Right Before Footer */}
         <div
           id="contact"
-          className="mt-14 rounded-2xl bg-white/90 border border-[#E4E1D8] px-6 py-6 sm:px-8 sm:py-7 shadow-[0_8px_24px_rgba(18,18,18,0.04)]"
+          className="mt-14 rounded-2xl bg-white/75 border border-[#E6E3DA] px-6 py-6 sm:px-8 sm:py-7 shadow-[0_6px_20px_rgba(18,18,18,0.03)]"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div>

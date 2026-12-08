@@ -251,7 +251,7 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                 onClick={onOpenResumePreview}
                 title="Preview Resume"
                 aria-label="Preview Resume"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#D4D1C7] bg-white/80 text-[#333333] hover:border-[#2A57D8] hover:text-[#2A57D8] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#3A5BB8]/45 bg-white/80 text-[#1F3A8A] hover:border-[#2A57D8] hover:bg-[#2A57D8] hover:text-white transition-colors cursor-pointer shadow-xs"
               >
                 <Eye className="w-4 h-4" />
               </button>

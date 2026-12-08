@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   useAnimationFrame,
   useMotionValue,
@@ -15,21 +14,23 @@ interface FoxTrackProps {
 interface GoldenNote {
   id: number;
   kind: 'eighth' | 'beamed' | 'double' | 'sparkle';
+  startX: number;
   endX: number;
   endY: number;
   rotate: number;
   delay: number;
+  duration: number;
   scale: number;
 }
 
 const SINGING_NOTES: GoldenNote[] = [
-  { id: 1, kind: 'eighth', endX: -34, endY: -46, rotate: -18, delay: 0.0, scale: 1.0 },
-  { id: 2, kind: 'beamed', endX: 16, endY: -58, rotate: 12, delay: 0.12, scale: 1.08 },
-  { id: 3, kind: 'eighth', endX: 46, endY: -38, rotate: 22, delay: 0.24, scale: 0.92 },
-  { id: 4, kind: 'double', endX: -18, endY: -64, rotate: -10, delay: 0.38, scale: 0.96 },
-  { id: 5, kind: 'beamed', endX: 34, endY: -62, rotate: 16, delay: 0.52, scale: 1.0 },
-  { id: 6, kind: 'sparkle', endX: -42, endY: -26, rotate: -25, delay: 0.18, scale: 0.85 },
-  { id: 7, kind: 'eighth', endX: 4, endY: -72, rotate: 8, delay: 0.68, scale: 0.9 },
+  { id: 1, kind: 'eighth', startX: -6, endX: -36, endY: -54, rotate: -18, delay: 0.0, duration: 1.45, scale: 1.0 },
+  { id: 2, kind: 'beamed', startX: 4, endX: 22, endY: -64, rotate: 14, delay: 0.25, duration: 1.55, scale: 1.08 },
+  { id: 3, kind: 'eighth', startX: 10, endX: 46, endY: -44, rotate: 22, delay: 0.5, duration: 1.4, scale: 0.92 },
+  { id: 4, kind: 'double', startX: -4, endX: -20, endY: -70, rotate: -12, delay: 0.75, duration: 1.5, scale: 0.98 },
+  { id: 5, kind: 'beamed', startX: 6, endX: 34, endY: -68, rotate: 18, delay: 1.0, duration: 1.5, scale: 1.02 },
+  { id: 6, kind: 'sparkle', startX: -8, endX: -42, endY: -34, rotate: -24, delay: 0.38, duration: 1.35, scale: 0.9 },
+  { id: 7, kind: 'sparkle', startX: 8, endX: 40, endY: -30, rotate: 24, delay: 0.88, duration: 1.35, scale: 0.85 },
 ];
 
 function seeded(i: number, salt: number): number {
@@ -115,42 +116,38 @@ function GoldenNoteSvg({ kind }: { kind: GoldenNote['kind'] }) {
 }
 
 export function FoxTrack({ soundEnabled }: FoxTrackProps) {
-  const laneRef = useRef<HTMLDivElement>(null);
-  const [singCount, setSingCount] = useState(0);
   const [isSinging, setIsSinging] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [facingRight, setFacingRight] = useState(true);
-  const singTimeoutRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
   const progress = useMotionValue(0.06);
   const dirRef = useRef<1 | -1>(1);
   const pauseTimerRef = useRef<number>(0);
 
-  // Path-localized snow flurries inside the snowy track
-  const pathFlakes = useMemo(
+  const trailFlakes = useMemo(
     () =>
-      Array.from({ length: 24 }).map((_, i) => ({
+      Array.from({ length: 18 }).map((_, i) => ({
         id: i,
-        leftPct: seeded(i, 1) * 96 + 2,
-        size: 2.2 + seeded(i, 2) * 3.2,
-        duration: 2.8 + seeded(i, 3) * 2.6,
-        delay: -(seeded(i, 4) * 4),
-        drift: (seeded(i, 5) - 0.5) * 22,
-        opacity: 0.45 + seeded(i, 6) * 0.45,
+        leftPct: seeded(i, 1) * 90 + 5,
+        size: 2 + seeded(i, 2) * 2.8,
+        duration: 2.6 + seeded(i, 3) * 2.4,
+        delay: seeded(i, 4) * 2.4,
+        drift: (seeded(i, 5) - 0.5) * 18,
+        opacity: 0.4 + seeded(i, 6) * 0.4,
       })),
     []
   );
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
-      if (singTimeoutRef.current !== null) {
-        window.clearTimeout(singTimeoutRef.current);
-      }
+      mountedRef.current = false;
     };
   }, []);
 
   useAnimationFrame((_, delta) => {
-    // Pause gently while singing so the musical performance shines
-    if (isSinging) return;
+    if (isHovered && !isSinging) return;
 
     const dt = Math.min(delta, 50) / 1000;
     if (pauseTimerRef.current > 0) {
@@ -158,7 +155,7 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
       return;
     }
 
-    const speed = 0.072;
+    const speed = isSinging ? 0.055 : 0.072;
     let next = progress.get() + dirRef.current * speed * dt;
 
     if (next >= 1) {
@@ -176,40 +173,43 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
     progress.set(next);
   });
 
-  const foxLeft = useTransform(progress, [0, 1], ['2%', '88%']);
+  const foxLeft = useTransform(progress, [0, 1], ['3%', '87%']);
 
   const handleTapFox = () => {
-    setSingCount((c) => c + 1);
     setIsSinging(true);
-    playFoxSingAudio(soundEnabled);
-
-    if (singTimeoutRef.current !== null) {
-      window.clearTimeout(singTimeoutRef.current);
-    }
-    singTimeoutRef.current = window.setTimeout(() => {
-      setIsSinging(false);
-    }, 2200);
+    playFoxSingAudio(soundEnabled, () => {
+      if (mountedRef.current) {
+        setIsSinging(false);
+      }
+    });
   };
+
+  const showSitting = isHovered && !isSinging;
 
   return (
     <div
-      className="relative w-full py-4 sm:py-5 overflow-hidden select-none"
-      aria-label="Snowy walking track with singing sunflower fox"
+      className="relative w-full pt-3 pb-5 sm:pt-4 sm:pb-6 overflow-hidden select-none"
+      aria-label="Seamless snowy path with sunflower fox"
     >
       <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
-        {/* Cozy Animated Snow Path Container */}
+        {/* Seamless borderless open lane blending directly into #F7F6F2 paper */}
         <div
-          ref={laneRef}
-          className="relative h-[94px] sm:h-[104px] w-full flex items-end rounded-2xl overflow-hidden border border-[#DCE6F4] bg-gradient-to-b from-[#EFF5FD]/55 via-[#F4F8FE]/80 to-[#FFFFFF]"
+          className="relative h-[88px] sm:h-[96px] w-full flex items-end"
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+          }}
         >
-          {/* Localized Snow Flurries Falling Inside the Path */}
+          {/* Delicate localized snow flurries floating right above the trail */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            {pathFlakes.map((f) => (
+            {trailFlakes.map((f) => (
               <motion.span
                 key={f.id}
-                initial={{ y: -8, x: 0, opacity: 0 }}
+                initial={{ y: 4, x: 0, opacity: 0 }}
                 animate={{
-                  y: 96,
+                  y: 78,
                   x: [0, f.drift, -f.drift * 0.4],
                   opacity: [0, f.opacity, f.opacity, 0],
                 }}
@@ -224,91 +224,105 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
                   width: `${f.size}px`,
                   height: `${f.size}px`,
                 }}
-                className="absolute top-0 rounded-full bg-white shadow-[0_0_5px_rgba(147,180,235,0.75)] border border-[#D4E3FA]/70"
+                className="absolute top-0 rounded-full bg-white shadow-[0_0_5px_rgba(147,180,235,0.6)]"
               />
             ))}
           </div>
 
-          {/* Rolling Snowdrifts Along Bottom of Path */}
+          {/* Feathered organic snowdrift ribbon blending seamlessly into #F7F6F2 */}
           <svg
-            viewBox="0 0 1000 36"
+            viewBox="0 0 1000 32"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[26px] sm:h-[30px] z-10"
+            className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[24px] sm:h-[28px] z-10"
             aria-hidden="true"
           >
-            {/* Back snow mound */}
+            <defs>
+              <linearGradient id="snowRibbonFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+                <stop offset="65%" stopColor="#FFFFFF" stopOpacity="0.88" />
+                <stop offset="100%" stopColor="#F7F6F2" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="snowRidgeShade" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#D6E2F3" stopOpacity="0" />
+                <stop offset="15%" stopColor="#D6E2F3" stopOpacity="0.7" />
+                <stop offset="85%" stopColor="#D6E2F3" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#D6E2F3" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path
-              d="M0 16 Q90 6 190 15 T390 14 T610 16 T820 12 T1000 16 L1000 36 L0 36 Z"
-              fill="#E5EFFB"
+              d="M0 15 Q120 7 260 14 T520 12 T790 15 T1000 13 L1000 32 L0 32 Z"
+              fill="#EAF1FA"
+              opacity="0.7"
             />
-            {/* Front crisp snow cushion */}
             <path
-              d="M0 22 Q110 13 240 21 T490 19 T760 22 T1000 18 L1000 36 L0 36 Z"
-              fill="#FFFFFF"
+              d="M0 19 Q140 12 290 18 T570 16 T830 19 T1000 17 L1000 32 L0 32 Z"
+              fill="url(#snowRibbonFade)"
             />
-            {/* Delicate ice-blue snow ridge highlight */}
             <path
-              d="M0 22 Q110 13 240 21 T490 19 T760 22 T1000 18"
+              d="M0 19 Q140 12 290 18 T570 16 T830 19 T1000 17"
               fill="none"
-              stroke="#D0DFF4"
-              strokeWidth="1.2"
+              stroke="url(#snowRidgeShade)"
+              strokeWidth="1.1"
             />
           </svg>
 
-          {/* Subtle snow footprints along the drift */}
-          <div className="pointer-events-none absolute bottom-[6px] left-6 right-6 z-10 flex justify-between opacity-55">
-            {Array.from({ length: 24 }).map((_, i) => (
-              <span
-                key={i}
-                className="w-1.5 h-0.5 rounded-full bg-[#C7D7EE]"
-              />
+          {/* Subtle frosted paw trail dots */}
+          <div className="pointer-events-none absolute bottom-[8px] left-10 right-10 z-10 flex justify-between opacity-50">
+            {Array.from({ length: 22 }).map((_, i) => (
+              <span key={i} className="w-1 h-0.5 rounded-full bg-[#C7D7EE]" />
             ))}
           </div>
 
-          {/* Walking / Singing Articulated Sunflower Fox */}
+          {/* Walking / Hover-Sitting / Singing-Dancing Sunflower Fox */}
           <motion.div
             style={{ left: foxLeft }}
-            className="absolute bottom-[9px] z-20 flex items-end cursor-pointer"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className="absolute bottom-[8px] z-20 flex items-end cursor-pointer"
           >
             <button
               type="button"
               onClick={handleTapFox}
               aria-label="Tap fox to sing"
-              title="Click or tap me to sing!"
+              title={
+                isSinging
+                  ? 'Singing...'
+                  : showSitting
+                    ? 'Click to sing!'
+                    : 'Hover to sit • Click to sing!'
+              }
               className="relative flex items-end cursor-pointer focus:outline-none bg-transparent border-0 p-0"
             >
-              {/* Golden Musical Notes Bursting Around the Fox When Clicked/Tapped */}
-              <AnimatePresence>
-                {isSinging && (
-                  <div
-                    key={`notes-${singCount}`}
-                    className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
-                    aria-hidden="true"
-                  >
-                    {SINGING_NOTES.map((note) => (
-                      <motion.span
-                        key={note.id}
-                        initial={{ opacity: 0, x: 0, y: -12, scale: 0.4, rotate: 0 }}
-                        animate={{
-                          opacity: [0, 1, 1, 0],
-                          x: [0, note.endX * 0.65, note.endX],
-                          y: [-12, note.endY * 0.6, note.endY],
-                          scale: [0.4, note.scale * 1.15, note.scale],
-                          rotate: [0, note.rotate * 0.5, note.rotate],
-                        }}
-                        transition={{
-                          duration: 1.55,
-                          delay: note.delay,
-                          ease: 'easeOut',
-                        }}
-                        className="absolute"
-                      >
-                        <GoldenNoteSvg kind={note.kind} />
-                      </motion.span>
-                    ))}
-                  </div>
-                )}
-              </AnimatePresence>
+              {/* Continuous Golden Musical Notes Dispersing Around the Fox Until Song Ends */}
+              {isSinging && (
+                <div
+                  className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+                  aria-hidden="true"
+                >
+                  {SINGING_NOTES.map((note) => (
+                    <motion.span
+                      key={note.id}
+                      initial={{ opacity: 0, x: note.startX, y: -12, scale: 0.4, rotate: 0 }}
+                      animate={{
+                        opacity: [0, 1, 1, 0],
+                        x: [note.startX, note.endX * 0.65, note.endX],
+                        y: [-12, note.endY * 0.6, note.endY],
+                        scale: [0.4, note.scale * 1.12, note.scale],
+                        rotate: [0, note.rotate * 0.5, note.rotate],
+                      }}
+                      transition={{
+                        repeat: Infinity,
+                        duration: note.duration,
+                        delay: note.delay,
+                        ease: 'easeOut',
+                      }}
+                      className="absolute"
+                    >
+                      <GoldenNoteSvg kind={note.kind} />
+                    </motion.span>
+                  ))}
+                </div>
+              )}
 
               {/* Direction Flip Container */}
               <motion.div
@@ -316,148 +330,183 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
                 transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                 className="flex items-end gap-1"
               >
-                {/* Powdery snow puffs kicked behind paws while walking */}
-                <AnimatePresence>
-                  {!isSinging && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ x: [0, -7, -11], y: [0, -3, -1], opacity: [0.75, 0.45, 0] }}
-                      exit={{ opacity: 0 }}
-                      transition={{ repeat: Infinity, duration: 0.55, ease: 'easeOut' }}
-                      className="flex items-center gap-0.5 pb-1.5 pr-0.5"
-                      aria-hidden="true"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-white border border-[#C6D8F2]" />
-                      <span className="w-1 h-1 rounded-full bg-[#DDE9FA]" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* Articulated Fox Body: Expressive Walk OR Joyful Singing Dance */}
-                <motion.div
-                  animate={
-                    isSinging
-                      ? {
-                          y: [0, -10, -2, -9, 0, -6, 0],
-                          rotate: [-5, 6, -6, 5, -4, 4, 0],
-                          scaleY: [1, 1.07, 0.96, 1.06, 0.97, 1.04, 1],
-                          scaleX: [1, 0.97, 1.04, 0.97, 1.03, 0.98, 1],
-                        }
-                      : {
-                          y: [0, -4, 0, -3.5, 0],
-                          rotate: [-2.2, 2.2, -1.8, 2.0, -2.2],
-                        }
-                  }
-                  transition={
-                    isSinging
-                      ? { repeat: Infinity, duration: 0.95, ease: 'easeInOut' }
-                      : { repeat: Infinity, duration: 0.52, ease: 'easeInOut' }
-                  }
-                  whileHover={{ scale: 1.06 }}
-                  className="relative h-[58px] sm:h-[66px] w-[75.5px] sm:w-[86px] origin-bottom"
+                {/* Powdery snow puffs kicked behind paws (faded via CSS class rather than exit on infinite WAAPI) */}
+                <div
+                  className={`transition-opacity duration-150 ${showSitting ? 'opacity-0' : 'opacity-100'}`}
+                  aria-hidden="true"
                 >
-                  {/* 1. Fluffy Tail — faster joyful wag while singing */}
-                  <motion.img
-                    src="/assets/fox/tail.png"
-                    alt=""
-                    aria-hidden="true"
+                  <motion.div
+                    key={isSinging ? 'puffs-sing' : 'puffs-walk'}
+                    animate={{ x: [0, -7, -11], y: [0, -3, -1], opacity: [0.75, 0.45, 0] }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: isSinging ? 0.38 : 0.55,
+                      ease: 'easeOut',
+                    }}
+                    className="flex items-center gap-0.5 pb-1.5 pr-0.5"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-white border border-[#C6D8F2]" />
+                    <span className="w-1 h-1 rounded-full bg-[#DDE9FA]" />
+                  </motion.div>
+                </div>
+
+                {/* Hover-Sitting Pose OR Walking / Singing-Dance Rig */}
+                {showSitting ? (
+                  <motion.div
+                    key="sitting-fox"
+                    initial={{ opacity: 0.7, scale: 0.92, y: -3 }}
+                    animate={{
+                      opacity: 1,
+                      scale: [1, 1.02, 1],
+                      y: [0, 0.5, 0],
+                    }}
+                    transition={{
+                      opacity: { duration: 0.14 },
+                      scale: { repeat: Infinity, duration: 2.2, ease: 'easeInOut' },
+                      y: { repeat: Infinity, duration: 2.2, ease: 'easeInOut' },
+                    }}
+                    className="relative h-[62px] sm:h-[70px] w-[70px] sm:w-[78px] origin-bottom"
+                  >
+                    <img
+                      src="/assets/fox/sit.png"
+                      alt="Cute chibi fox sitting politely with a yellow sunflower"
+                      className="w-full h-full object-contain object-bottom drop-shadow-[0_5px_8px_rgba(0,0,0,0.1)]"
+                    />
+                    <motion.span
+                      initial={{ opacity: 0, y: 4, scale: 0.6 }}
+                      animate={{ opacity: 1, y: -4, scale: 1 }}
+                      style={{ scaleX: facingRight ? 1 : -1 }}
+                      className="pointer-events-none absolute -top-2.5 right-2 text-[11px] font-bold text-amber-500 drop-shadow-xs"
+                    >
+                      ✿
+                    </motion.span>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={isSinging ? 'fox-sing-rig' : 'fox-walk-rig'}
                     animate={
                       isSinging
-                        ? { rotate: [-18, 20, -18, 20, -18] }
-                        : { rotate: [-14, 15, -11, 14, -14] }
+                        ? {
+                            y: [0, -8, -1, -7, 0],
+                            rotate: [-5.5, 5.5, -5.5],
+                            scaleY: [1, 1.06, 0.96, 1.05, 1],
+                            scaleX: [1, 0.97, 1.03, 0.98, 1],
+                          }
+                        : {
+                            y: [0, -4, 0, -3.5, 0],
+                            rotate: [-2.2, 2.2, -1.8, 2.0, -2.2],
+                          }
                     }
                     transition={{
                       repeat: Infinity,
-                      duration: isSinging ? 0.38 : 0.68,
+                      duration: isSinging ? 0.56 : 0.52,
                       ease: 'easeInOut',
                     }}
-                    style={{ transformOrigin: '32.1% 57.2%' }}
-                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
-                  />
+                    className="relative h-[58px] sm:h-[66px] w-[75.5px] sm:w-[86px] origin-bottom"
+                  >
+                    {/* 1. Fluffy Tail */}
+                    <motion.img
+                      src="/assets/fox/tail.png"
+                      alt=""
+                      aria-hidden="true"
+                      animate={
+                        isSinging
+                          ? { rotate: [-20, 22, -20] }
+                          : { rotate: [-14, 15, -11, 14, -14] }
+                      }
+                      transition={{
+                        repeat: Infinity,
+                        duration: isSinging ? 0.36 : 0.68,
+                        ease: 'easeInOut',
+                      }}
+                      style={{ transformOrigin: '32.1% 57.2%' }}
+                      className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    />
 
-                  {/* 2. Far Hind Leg */}
-                  <motion.img
-                    src="/assets/fox/leg-hr.png"
-                    alt=""
-                    aria-hidden="true"
-                    animate={
-                      isSinging
-                        ? { rotate: [-6, 8, -6], y: [0, -2, 0] }
-                        : { rotate: [-20, 0, 22, 0, -20], y: [0, -4.5, -2, 0, 0] }
-                    }
-                    transition={{
-                      repeat: Infinity,
-                      duration: isSinging ? 0.48 : 0.52,
-                      ease: 'linear',
-                    }}
-                    style={{ transformOrigin: '44.9% 77.6%' }}
-                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
-                  />
+                    {/* 2. Far Hind Leg */}
+                    <motion.img
+                      src="/assets/fox/leg-hr.png"
+                      alt=""
+                      aria-hidden="true"
+                      animate={
+                        isSinging
+                          ? { rotate: [-24, 0, 26, 0, -24], y: [0, -6, -3, 0, 0] }
+                          : { rotate: [-20, 0, 22, 0, -20], y: [0, -4.5, -2, 0, 0] }
+                      }
+                      transition={{
+                        repeat: Infinity,
+                        duration: isSinging ? 0.4 : 0.52,
+                        ease: 'linear',
+                      }}
+                      style={{ transformOrigin: '44.9% 77.6%' }}
+                      className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    />
 
-                  {/* 3. Far Front Raised Paw */}
-                  <motion.img
-                    src="/assets/fox/leg-fr.png"
-                    alt=""
-                    aria-hidden="true"
-                    animate={
-                      isSinging
-                        ? { rotate: [16, -6, 16], y: [-3, -6, -3] }
-                        : { rotate: [20, 0, -18, 0, 20], y: [-2.5, 0, 0, -4.5, -2.5] }
-                    }
-                    transition={{
-                      repeat: Infinity,
-                      duration: isSinging ? 0.48 : 0.52,
-                      ease: 'linear',
-                    }}
-                    style={{ transformOrigin: '72.8% 71.4%' }}
-                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
-                  />
+                    {/* 3. Far Front Raised Paw */}
+                    <motion.img
+                      src="/assets/fox/leg-fr.png"
+                      alt=""
+                      aria-hidden="true"
+                      animate={
+                        isSinging
+                          ? { rotate: [26, 0, -22, 0, 26], y: [-4, 0, 0, -6.5, -4] }
+                          : { rotate: [20, 0, -18, 0, 20], y: [-2.5, 0, 0, -4.5, -2.5] }
+                      }
+                      transition={{
+                        repeat: Infinity,
+                        duration: isSinging ? 0.4 : 0.52,
+                        ease: 'linear',
+                      }}
+                      style={{ transformOrigin: '72.8% 71.4%' }}
+                      className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    />
 
-                  {/* 4. Near Hind Leg */}
-                  <motion.img
-                    src="/assets/fox/leg-hl.png"
-                    alt=""
-                    aria-hidden="true"
-                    animate={
-                      isSinging
-                        ? { rotate: [6, -6, 6], y: [0, -2, 0] }
-                        : { rotate: [22, 0, -20, 0, 22], y: [-2.5, 0, 0, -5, -2.5] }
-                    }
-                    transition={{
-                      repeat: Infinity,
-                      duration: isSinging ? 0.48 : 0.52,
-                      ease: 'linear',
-                    }}
-                    style={{ transformOrigin: '25.5% 75.2%' }}
-                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
-                  />
+                    {/* 4. Near Hind Leg */}
+                    <motion.img
+                      src="/assets/fox/leg-hl.png"
+                      alt=""
+                      aria-hidden="true"
+                      animate={
+                        isSinging
+                          ? { rotate: [26, 0, -24, 0, 26], y: [-4, 0, 0, -6.5, -4] }
+                          : { rotate: [22, 0, -20, 0, 22], y: [-2.5, 0, 0, -5, -2.5] }
+                      }
+                      transition={{
+                        repeat: Infinity,
+                        duration: isSinging ? 0.4 : 0.52,
+                        ease: 'linear',
+                      }}
+                      style={{ transformOrigin: '25.5% 75.2%' }}
+                      className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    />
 
-                  {/* 5. Near Front Leg */}
-                  <motion.img
-                    src="/assets/fox/leg-fl.png"
-                    alt=""
-                    aria-hidden="true"
-                    animate={
-                      isSinging
-                        ? { rotate: [-10, 8, -10], y: [0, -3, 0] }
-                        : { rotate: [-18, 0, 20, 0, -18], y: [0, -5, -2, 0, 0] }
-                    }
-                    transition={{
-                      repeat: Infinity,
-                      duration: isSinging ? 0.48 : 0.52,
-                      ease: 'linear',
-                    }}
-                    style={{ transformOrigin: '59.5% 75.2%' }}
-                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
-                  />
+                    {/* 5. Near Front Leg */}
+                    <motion.img
+                      src="/assets/fox/leg-fl.png"
+                      alt=""
+                      aria-hidden="true"
+                      animate={
+                        isSinging
+                          ? { rotate: [-22, 0, 25, 0, -22], y: [0, -6.5, -3, 0, 0] }
+                          : { rotate: [-18, 0, 20, 0, -18], y: [0, -5, -2, 0, 0] }
+                      }
+                      transition={{
+                        repeat: Infinity,
+                        duration: isSinging ? 0.4 : 0.52,
+                        ease: 'linear',
+                      }}
+                      style={{ transformOrigin: '59.5% 75.2%' }}
+                      className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    />
 
-                  {/* 6. Main Torso, Head & Sunflower */}
-                  <img
-                    src="/assets/fox/body.png"
-                    alt="Cute chibi fox walking on snow carrying a yellow sunflower"
-                    className="relative z-10 w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.08)]"
-                  />
-                </motion.div>
+                    {/* 6. Main Torso, Head & Sunflower */}
+                    <img
+                      src="/assets/fox/body.png"
+                      alt="Cute chibi fox walking on snow carrying a yellow sunflower"
+                      className="relative z-10 w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.08)]"
+                    />
+                  </motion.div>
+                )}
               </motion.div>
             </button>
           </motion.div>

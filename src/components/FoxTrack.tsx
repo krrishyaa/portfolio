@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useAnimationFrame,
@@ -6,6 +6,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { playFoxSingAudio } from '../utils/foxAudio';
+import { SnowSceneBackdrop } from './SnowSceneBackdrop';
 
 interface FoxTrackProps {
   soundEnabled: boolean;
@@ -32,11 +33,6 @@ const SINGING_NOTES: GoldenNote[] = [
   { id: 6, kind: 'sparkle', startX: -8, endX: -42, endY: -34, rotate: -24, delay: 0.38, duration: 1.35, scale: 0.9 },
   { id: 7, kind: 'sparkle', startX: 8, endX: 40, endY: -30, rotate: 24, delay: 0.88, duration: 1.35, scale: 0.85 },
 ];
-
-function seeded(i: number, salt: number): number {
-  const x = Math.sin(i * 19.31 + salt * 73.17) * 43758.5453;
-  return x - Math.floor(x);
-}
 
 function GoldenNoteSvg({ kind }: { kind: GoldenNote['kind'] }) {
   if (kind === 'beamed') {
@@ -121,23 +117,9 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
   const [facingRight, setFacingRight] = useState(true);
   const mountedRef = useRef(true);
 
-  const progress = useMotionValue(0.06);
+  const progress = useMotionValue(0.08);
   const dirRef = useRef<1 | -1>(1);
   const pauseTimerRef = useRef<number>(0);
-
-  const trailFlakes = useMemo(
-    () =>
-      Array.from({ length: 18 }).map((_, i) => ({
-        id: i,
-        leftPct: seeded(i, 1) * 90 + 5,
-        size: 2 + seeded(i, 2) * 2.8,
-        duration: 2.6 + seeded(i, 3) * 2.4,
-        delay: seeded(i, 4) * 2.4,
-        drift: (seeded(i, 5) - 0.5) * 18,
-        opacity: 0.4 + seeded(i, 6) * 0.4,
-      })),
-    []
-  );
 
   useEffect(() => {
     mountedRef.current = true;
@@ -173,7 +155,7 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
     progress.set(next);
   });
 
-  const foxLeft = useTransform(progress, [0, 1], ['3%', '87%']);
+  const foxLeft = useTransform(progress, [0, 1], ['4%', '86%']);
 
   const handleTapFox = () => {
     setIsSinging(true);
@@ -188,97 +170,20 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
 
   return (
     <div
-      className="relative w-full pt-3 pb-5 sm:pt-4 sm:pb-6 overflow-hidden select-none"
-      aria-label="Seamless snowy path with sunflower fox"
+      className="relative w-full pt-4 pb-6 sm:pt-6 sm:pb-8 overflow-hidden select-none"
+      aria-label="Seamless winter twilight scene with sunflower fox"
     >
       <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
-        {/* Seamless borderless open lane blending directly into #F7F6F2 paper */}
-        <div
-          className="relative h-[88px] sm:h-[96px] w-full flex items-end"
-          style={{
-            maskImage:
-              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-          }}
-        >
-          {/* Delicate localized snow flurries floating right above the trail */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            {trailFlakes.map((f) => (
-              <motion.span
-                key={f.id}
-                initial={{ y: 4, x: 0, opacity: 0 }}
-                animate={{
-                  y: 78,
-                  x: [0, f.drift, -f.drift * 0.4],
-                  opacity: [0, f.opacity, f.opacity, 0],
-                }}
-                transition={{
-                  repeat: Infinity,
-                  duration: f.duration,
-                  delay: f.delay,
-                  ease: 'linear',
-                }}
-                style={{
-                  left: `${f.leftPct}%`,
-                  width: `${f.size}px`,
-                  height: `${f.size}px`,
-                }}
-                className="absolute top-0 rounded-full bg-white shadow-[0_0_5px_rgba(147,180,235,0.6)]"
-              />
-            ))}
-          </div>
-
-          {/* Feathered organic snowdrift ribbon blending seamlessly into #F7F6F2 */}
-          <svg
-            viewBox="0 0 1000 32"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[24px] sm:h-[28px] z-10"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="snowRibbonFade" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
-                <stop offset="65%" stopColor="#FFFFFF" stopOpacity="0.88" />
-                <stop offset="100%" stopColor="#F7F6F2" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="snowRidgeShade" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#D6E2F3" stopOpacity="0" />
-                <stop offset="15%" stopColor="#D6E2F3" stopOpacity="0.7" />
-                <stop offset="85%" stopColor="#D6E2F3" stopOpacity="0.7" />
-                <stop offset="100%" stopColor="#D6E2F3" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 15 Q120 7 260 14 T520 12 T790 15 T1000 13 L1000 32 L0 32 Z"
-              fill="#EAF1FA"
-              opacity="0.7"
-            />
-            <path
-              d="M0 19 Q140 12 290 18 T570 16 T830 19 T1000 17 L1000 32 L0 32 Z"
-              fill="url(#snowRibbonFade)"
-            />
-            <path
-              d="M0 19 Q140 12 290 18 T570 16 T830 19 T1000 17"
-              fill="none"
-              stroke="url(#snowRidgeShade)"
-              strokeWidth="1.1"
-            />
-          </svg>
-
-          {/* Subtle frosted paw trail dots */}
-          <div className="pointer-events-none absolute bottom-[8px] left-10 right-10 z-10 flex justify-between opacity-50">
-            {Array.from({ length: 22 }).map((_, i) => (
-              <span key={i} className="w-1 h-0.5 rounded-full bg-[#C7D7EE]" />
-            ))}
-          </div>
+        {/* Seamless Feathered Snowy Twilight Scene (No Border, No Dotted Line) */}
+        <div className="relative h-[132px] sm:h-[152px] w-full flex items-end">
+          <SnowSceneBackdrop />
 
           {/* Walking / Hover-Sitting / Singing-Dancing Sunflower Fox */}
           <motion.div
             style={{ left: foxLeft }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="absolute bottom-[8px] z-20 flex items-end cursor-pointer"
+            className="absolute bottom-[14px] sm:bottom-[16px] z-20 flex items-end cursor-pointer"
           >
             <button
               type="button"
@@ -293,6 +198,12 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
               }
               className="relative flex items-end cursor-pointer focus:outline-none bg-transparent border-0 p-0"
             >
+              {/* Subtle soft shadow directly beneath fox paws on snow */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 w-[56px] sm:w-[64px] h-[7px] rounded-full bg-[#6B82AC]/25 blur-[2px]"
+              />
+
               {/* Continuous Golden Musical Notes Dispersing Around the Fox Until Song Ends */}
               {isSinging && (
                 <div
@@ -330,7 +241,7 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
                 transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                 className="flex items-end gap-1"
               >
-                {/* Powdery snow puffs kicked behind paws (faded via CSS class rather than exit on infinite WAAPI) */}
+                {/* Powdery snow puffs kicked behind paws */}
                 <div
                   className={`transition-opacity duration-150 ${showSitting ? 'opacity-0' : 'opacity-100'}`}
                   aria-hidden="true"
@@ -345,8 +256,8 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
                     }}
                     className="flex items-center gap-0.5 pb-1.5 pr-0.5"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-white border border-[#C6D8F2]" />
-                    <span className="w-1 h-1 rounded-full bg-[#DDE9FA]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white shadow-2xs" />
+                    <span className="w-1 h-1 rounded-full bg-white/80" />
                   </motion.div>
                 </div>
 
@@ -370,7 +281,7 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
                     <img
                       src="/assets/fox/sit.png"
                       alt="Cute chibi fox sitting politely with a yellow sunflower"
-                      className="w-full h-full object-contain object-bottom drop-shadow-[0_5px_8px_rgba(0,0,0,0.1)]"
+                      className="w-full h-full object-contain object-bottom drop-shadow-[0_4px_8px_rgba(30,45,80,0.16)]"
                     />
                     <motion.span
                       initial={{ opacity: 0, y: 4, scale: 0.6 }}
@@ -503,7 +414,7 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
                     <img
                       src="/assets/fox/body.png"
                       alt="Cute chibi fox walking on snow carrying a yellow sunflower"
-                      className="relative z-10 w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.08)]"
+                      className="relative z-10 w-full h-full object-contain drop-shadow-[0_4px_8px_rgba(30,45,80,0.16)]"
                     />
                   </motion.div>
                 )}

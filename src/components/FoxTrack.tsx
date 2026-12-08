@@ -170,10 +170,10 @@ export function FoxTrack({ soundEnabled }: FoxTrackProps) {
 
   return (
     <div
-      className="relative w-full pt-4 pb-6 sm:pt-6 sm:pb-8 overflow-hidden select-none"
+      className="relative w-full pt-3 pb-2 sm:pt-4 sm:pb-3 overflow-hidden select-none"
       aria-label="Seamless winter twilight scene with sunflower fox"
     >
-      <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
         {/* Seamless Feathered Snowy Twilight Scene (No Border, No Dotted Line) */}
         <div className="relative h-[132px] sm:h-[152px] w-full flex items-end">
           <SnowSceneBackdrop />

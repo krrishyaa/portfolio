@@ -92,7 +92,7 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
 
   return (
     <section id="about" ref={sectionRef} className="relative w-full pb-10 sm:pb-14">
-      <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-7 lg:gap-10 items-start">
           {/* LEFT COLUMN: Hanging Blue Lanyard + 3D ID Card + Download Resume Pill */}
           <div className="md:col-span-4 flex flex-col items-center">
@@ -178,7 +178,7 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                   }}
                   whileHover={{ scale: 1.03 }}
                   transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-                  className="-mt-3 relative w-[195px] md:w-[190px] lg:w-[218px] rounded-[16px] p-[9px] bg-white/55 backdrop-blur-[2px] border border-white/90 shadow-[0_18px_36px_rgba(18,18,18,0.14),inset_0_1px_2px_rgba(255,255,255,0.9)] cursor-grab active:cursor-grabbing"
+                  className="-mt-3 relative w-[195px] md:w-[190px] lg:w-[224px] rounded-[16px] p-[9px] bg-white/65 backdrop-blur-[2px] border border-white/95 shadow-[0_20px_40px_rgba(18,18,18,0.15),inset_0_1px_2px_rgba(255,255,255,0.95)] cursor-grab active:cursor-grabbing"
                 >
                   {/* Punched plastic slot */}
                   <div className="mx-auto mb-1.5 w-9 h-2 rounded-full bg-[#DFDDD5]/90 border border-[#C6C3B8] shadow-inner" />
@@ -267,10 +267,10 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="font-space font-extrabold text-[1.65rem] sm:text-[2.1rem] tracking-tight text-[#141414]">
-                HI, I&rsquo;m <span className="text-[#2A57D8]">Krrish</span>
+              <h2 className="font-space font-extrabold text-[1.65rem] sm:text-[2.1rem] tracking-tight text-[#121212]">
+                HI, I&rsquo;m <span className="text-[#2452D6]">Krrish</span>
               </h2>
-              <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#2A2A2A] max-w-[650px]">
+              <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#222222] max-w-[650px]">
                 {BIO_TEXT}
               </p>
             </motion.div>
@@ -295,7 +295,7 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                         {item.role}
                         {item.org ? ` — ${item.org}` : ''}
                       </div>
-                      <p className="mt-0.5 text-[11px] leading-[1.45] text-[#555555]">
+                      <p className="mt-0.5 text-[11px] leading-[1.45] text-[#4A4A4A]">
                         {item.periodAndSummary}
                       </p>
                     </div>

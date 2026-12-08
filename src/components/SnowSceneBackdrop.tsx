@@ -54,20 +54,20 @@ export function SnowSceneBackdrop() {
         >
           <defs>
             <linearGradient id="twilightSky" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#DDE5F8" />
-              <stop offset="48%" stopColor="#ECE2EA" />
-              <stop offset="100%" stopColor="#F9E9D6" />
+              <stop offset="0%" stopColor="#D3DDF6" />
+              <stop offset="48%" stopColor="#EBDEE8" />
+              <stop offset="100%" stopColor="#F8E4CE" />
             </linearGradient>
 
             <radialGradient id="sunsetGlow" cx="62%" cy="46%" r="42%">
-              <stop offset="0%" stopColor="#FDE5C6" stopOpacity="0.95" />
-              <stop offset="50%" stopColor="#F4D3C8" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#DDE5F8" stopOpacity="0" />
+              <stop offset="0%" stopColor="#FDE1BD" stopOpacity="0.95" />
+              <stop offset="50%" stopColor="#F3CEC2" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#D3DDF6" stopOpacity="0" />
             </radialGradient>
 
-            <radialGradient id="lanternHalo" cx="25%" cy="68%" r="16%">
-              <stop offset="0%" stopColor="#FCD34D" stopOpacity="0.85" />
-              <stop offset="42%" stopColor="#F59E0B" stopOpacity="0.32" />
+            <radialGradient id="lanternHalo" cx="25%" cy="68%" r="17%">
+              <stop offset="0%" stopColor="#FBBF24" stopOpacity="0.92" />
+              <stop offset="42%" stopColor="#F59E0B" stopOpacity="0.36" />
               <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
             </radialGradient>
 
@@ -108,7 +108,7 @@ export function SnowSceneBackdrop() {
           </g>
 
           {/* Midground Deep Indigo Trees & Snowy Trunks */}
-          <g fill="#53669E" opacity="0.82">
+          <g fill="#42548A" opacity="0.88">
             {/* Left tree cluster */}
             <rect x="64" y="18" width="16" height="106" rx="3" />
             <path d="M22 96 L72 28 L122 96 Z" />

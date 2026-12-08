@@ -9,8 +9,8 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ activeProjectId, onSelectProject }: ProjectsSectionProps) {
   return (
-    <section id="projects" className="relative w-full pt-8 sm:pt-12 pb-4">
-      <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
+    <section id="projects" className="relative w-full pt-8 sm:pt-12 pb-3">
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
         {/* Giant Outlined PROJECTS Header + Symmetrically Aligned Cobalt 01–05 */}
         <div className="relative w-full flex flex-col items-center mb-4 sm:mb-6 select-none">
           {/* Staggered 01–05 grid aligned directly over the 5 columns */}
@@ -122,7 +122,7 @@ export function ProjectsSection({ activeProjectId, onSelectProject }: ProjectsSe
                       ↗
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11.5px] leading-[1.35] text-[#4B4B4B]">
+                  <p className="mt-0.5 text-[11.5px] leading-[1.35] text-[#404040]">
                     {proj.subtitle}
                   </p>
                 </button>

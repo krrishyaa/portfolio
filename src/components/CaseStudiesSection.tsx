@@ -46,11 +46,11 @@ export function CaseStudiesSection({
   };
 
   return (
-    <section id="case-studies" className="relative w-full pt-10 pb-16 sm:pt-12 sm:pb-20">
-      <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
-        <div className="w-full border-t border-[#E6E3DA] mb-10" />
+    <section id="case-studies" className="relative w-full pt-4 pb-16 sm:pt-5 sm:pb-20">
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
+        <div className="w-full border-t border-[#E3DFD6] mb-6" />
         {/* Section Header + Switcher Pills */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase text-[#2A57D8]">
               <Layers className="w-3.5 h-3.5" />

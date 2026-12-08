@@ -3,12 +3,12 @@
 :root {
   --bg-paper: #F7F6F2;
   --bg-card: #FFFFFF;
-  --ink: #141414;
-  --ink-secondary: #404040;
-  --ink-muted: #666666;
-  --cobalt: #2A57D8;
-  --cobalt-dark: #1E44B8;
-  --border-subtle: #E2DFD7;
+  --ink: #121212;
+  --ink-secondary: #383838;
+  --ink-muted: #525252;
+  --cobalt: #2452D6;
+  --cobalt-dark: #1B40B0;
+  --border-subtle: #DFDCD3;
 }
 
 html {
@@ -18,6 +18,14 @@ html {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+/* Native 100% matches 110% Chrome zoom presence cleanly on desktop */
+@media (min-width: 1024px) {
+  html {
+    font-size: 17.6px;
+  }
 }
 
 body {
@@ -47,13 +55,13 @@ body {
 /* Outlined PROJECTS display text */
 .projects-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px #CBC9C2;
+  -webkit-text-stroke: 1.5px #C2C0B8;
   paint-order: stroke fill;
 }
 
 @media (min-width: 768px) {
   .projects-outline {
-    -webkit-text-stroke: 2px #CBC9C2;
+    -webkit-text-stroke: 2px #C2C0B8;
   }
 }
 

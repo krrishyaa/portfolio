@@ -16,7 +16,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: -7,
     yOffset: 10,
     xOffset: 0,
-    sizeClass: 'text-[clamp(4.8rem,13.8vw,14.8rem)]',
+    sizeClass: 'text-[clamp(5.0rem,14.8vw,15.6rem)]',
     zIndex: 10,
   },
   {
@@ -24,7 +24,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: -12,
     yOffset: 48,
     xOffset: -0.09,
-    sizeClass: 'text-[clamp(3.6rem,10.2vw,11.0rem)]',
+    sizeClass: 'text-[clamp(3.8rem,11.0vw,11.6rem)]',
     zIndex: 12,
   },
   {
@@ -32,7 +32,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: 16,
     yOffset: -8,
     xOffset: -0.12,
-    sizeClass: 'text-[clamp(4.5rem,12.8vw,13.8rem)]',
+    sizeClass: 'text-[clamp(4.7rem,13.8vw,14.6rem)]',
     zIndex: 11,
   },
   {
@@ -40,7 +40,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: 0,
     yOffset: -46,
     xOffset: -0.07,
-    sizeClass: 'text-[clamp(5.8rem,16.4vw,17.4rem)]',
+    sizeClass: 'text-[clamp(6.1rem,17.5vw,18.4rem)]',
     zIndex: 10,
   },
   {
@@ -48,7 +48,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: 9,
     yOffset: -12,
     xOffset: -0.04,
-    sizeClass: 'text-[clamp(4.9rem,14.0vw,14.8rem)]',
+    sizeClass: 'text-[clamp(5.1rem,15.0vw,15.8rem)]',
     zIndex: 10,
   },
   {
@@ -56,7 +56,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: -4,
     yOffset: 14,
     xOffset: -0.1,
-    sizeClass: 'text-[clamp(4.1rem,11.6vw,12.4rem)]',
+    sizeClass: 'text-[clamp(4.3rem,12.4vw,13.2rem)]',
     zIndex: 11,
   },
   {
@@ -64,7 +64,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: -6,
     yOffset: 10,
     xOffset: -0.09,
-    sizeClass: 'text-[clamp(4.4rem,12.4vw,13.2rem)]',
+    sizeClass: 'text-[clamp(4.6rem,13.2vw,14.0rem)]',
     zIndex: 10,
   },
   {
@@ -72,7 +72,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: 10,
     yOffset: 4,
     xOffset: -0.08,
-    sizeClass: 'text-[clamp(4.3rem,12.0vw,12.8rem)]',
+    sizeClass: 'text-[clamp(4.5rem,12.8vw,13.6rem)]',
     zIndex: 11,
   },
   {
@@ -80,7 +80,7 @@ const PORTFOLIO_LETTERS: LetterConfig[] = [
     rotate: -7,
     yOffset: 32,
     xOffset: -0.07,
-    sizeClass: 'text-[clamp(3.3rem,9.2vw,9.8rem)]',
+    sizeClass: 'text-[clamp(3.5rem,9.8vw,10.4rem)]',
     zIndex: 12,
   },
 ];
@@ -101,7 +101,21 @@ export function HeroSection() {
       id="hero"
       className="relative w-full min-h-[100svh] flex flex-col justify-end overflow-hidden pt-8 sm:pt-10 pb-0 select-none"
     >
-      <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-8 flex-1 flex flex-col justify-end">
+      {/* Subtle studio lighting lift behind centerpiece */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
+        <div
+          className="w-[min(860px,92vw)] h-[min(860px,92vw)] rounded-full opacity-60"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(247,246,242,0.2) 55%, transparent 75%)',
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-8 flex-1 flex flex-col justify-end">
         <div className="relative flex flex-col items-center w-full">
           {/* '26 badge tucked above OLi */}
           <motion.div
@@ -113,9 +127,9 @@ export function HeroSection() {
               damping: 18,
               delay: 0.72,
             }}
-            className="w-full flex justify-end pr-[16%] sm:pr-[20%] md:pr-[22%] -mb-2 sm:-mb-5 z-20"
+            className="w-full flex justify-end pr-[14%] sm:pr-[18%] md:pr-[21%] -mb-2 sm:-mb-5 z-20"
           >
-            <span className="font-space font-extrabold text-[#2A57D8] text-[clamp(1.9rem,4.5vw,4.3rem)] tracking-tight leading-none">
+            <span className="font-space font-extrabold text-[#2452D6] text-[clamp(2.0rem,4.7vw,4.5rem)] tracking-tight leading-none">
               &apos;26
             </span>
           </motion.div>
@@ -158,7 +172,7 @@ export function HeroSection() {
                   marginLeft: idx === 0 ? 0 : `${item.xOffset}em`,
                   zIndex: item.zIndex ?? 10,
                 }}
-                className={`inline-block font-display-cutout font-black leading-[0.82] tracking-tight text-[#121212] cursor-pointer transition-colors hover:text-[#2A57D8] ${item.sizeClass}`}
+                className={`inline-block font-display-cutout font-black leading-[0.82] tracking-tight text-[#121212] cursor-pointer transition-colors hover:text-[#2452D6] ${item.sizeClass}`}
               >
                 {item.char}
               </motion.span>
@@ -177,9 +191,9 @@ export function HeroSection() {
                 damping: 20,
                 delay: 0.62,
               }}
-              className="absolute left-[11%] sm:left-[14%] md:left-[16%] top-[36%] sm:top-[37%] md:top-[38%] z-20"
+              className="absolute left-[10%] sm:left-[13%] md:left-[15%] top-[36%] sm:top-[37%] md:top-[38%] z-20"
             >
-              <span className="font-editorial-serif font-extrabold text-[#2A57D8] text-[clamp(1.5rem,3.6vw,3.4rem)] tracking-[0.04em]">
+              <span className="font-editorial-serif font-extrabold text-[#2452D6] text-[clamp(1.6rem,3.8vw,3.6rem)] tracking-[0.04em]">
                 KRRISH
               </span>
             </motion.div>
@@ -200,7 +214,7 @@ export function HeroSection() {
               <img
                 src="/assets/hero-krrish.png"
                 alt="Krrish illustrated portrait in slate-navy blazer"
-                className="h-[clamp(390px,75svh,880px)] w-auto max-w-[85vw] -mb-[8svh] sm:-mb-[9svh] object-contain object-bottom block drop-shadow-[0_14px_24px_rgba(18,18,18,0.08)]"
+                className="h-[clamp(390px,76svh,900px)] w-auto max-w-[85vw] -mb-[8svh] sm:-mb-[9svh] object-contain object-bottom block drop-shadow-[0_16px_28px_rgba(18,18,18,0.1)]"
               />
             </motion.div>
           </div>
@@ -208,7 +222,7 @@ export function HeroSection() {
       </div>
 
       {/* Crisp bottom hairline dividing Frame 1 & Frame 2 */}
-      <div className="w-full border-b border-[#E5E2DA]" />
+      <div className="relative z-20 w-full border-b border-[#E3DFD6]" />
     </section>
   );
 }

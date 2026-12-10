@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { HeroSection } from './components/HeroSection';
 import { BioLanyardSection } from './components/BioLanyardSection';
@@ -136,6 +137,7 @@ export function App() {
       </main>
 
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      <Analytics />
     </div>
   );
 }

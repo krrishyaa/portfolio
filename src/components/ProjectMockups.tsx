@@ -39,15 +39,15 @@ function DevSphereMockup() {
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               </div>
-              <span className="text-[6px] font-semibold text-slate-400">devsphere.io</span>
+              <span className="text-[6px] font-semibold text-slate-400">devsphere</span>
             </div>
             {/* Workspace split */}
             <div className="grid grid-cols-3 gap-1">
               <div className="col-span-2 bg-white rounded border border-slate-200 p-1.5 shadow-2xs">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[6px] font-bold text-slate-800">main / api-sync</span>
+                  <span className="text-[6px] font-bold text-slate-800">RLS • JWKS</span>
                   <span className="px-1 py-[1px] rounded bg-blue-100 text-blue-700 text-[5px] font-bold">
-                    LIVE
+                    SAFE
                   </span>
                 </div>
                 <div className="space-y-1">
@@ -57,7 +57,7 @@ function DevSphereMockup() {
                 </div>
               </div>
               <div className="bg-slate-900 rounded p-1 text-white">
-                <div className="text-[5px] text-blue-300 font-bold mb-1">TASKS</div>
+                <div className="text-[5px] text-blue-300 font-bold mb-1">GEMINI</div>
                 <div className="space-y-1">
                   <div className="h-1.5 rounded bg-slate-700" />
                   <div className="h-1.5 rounded bg-blue-500/80" />
@@ -71,16 +71,16 @@ function DevSphereMockup() {
         <div className="mx-auto w-[108%] -ml-[4%] h-2 bg-gradient-to-b from-slate-200 to-slate-400 rounded-b-md shadow-md" />
       </motion.div>
 
-      {/* Floating collab card */}
+      {/* Floating verification card */}
       <motion.div
         initial={{ y: 0 }}
         animate={{ y: [-2, 2, -2] }}
         transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
-        className="absolute -left-1 bottom-3 bg-white rounded-md p-1.5 shadow-lg border border-slate-200/80 w-[72px] text-left"
+        className="absolute -left-1 bottom-3 bg-white rounded-md p-1.5 shadow-lg border border-slate-200/80 w-[76px] text-left"
       >
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          <span className="text-[6px] font-bold text-slate-800">3 active</span>
+          <span className="text-[6px] font-bold text-slate-800">43 Pytest</span>
         </div>
         <div className="mt-1 h-1 w-full bg-slate-100 rounded" />
         <div className="mt-0.5 h-1 w-2/3 bg-blue-500/70 rounded" />
@@ -162,10 +162,10 @@ function NetGuardMockup() {
       <div className="w-[126px] h-[96px] rounded-lg bg-[#0D1117] p-[4px] shadow-[0_14px_28px_rgba(0,0,0,0.3)] border border-white/10 -translate-x-2 -translate-y-1">
         <div className="w-full h-full rounded-[5px] bg-[#111827] p-2 flex flex-col justify-between text-left">
           <div className="flex items-center justify-between">
-            <span className="text-[6px] font-bold text-emerald-400">NETGUARD // LIVE</span>
+            <span className="text-[6px] font-bold text-emerald-400">NETGUARD // NMAP</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           </div>
-          {/* Mini SVG traffic chart */}
+          {/* Mini SVG risk scan chart */}
           <svg viewBox="0 0 100 34" className="w-full h-9 overflow-visible">
             <defs>
               <linearGradient id="ngGrad" x1="0" y1="0" x2="0" y2="1">
@@ -187,12 +187,12 @@ function NetGuardMockup() {
           </svg>
           <div className="grid grid-cols-2 gap-1">
             <div className="bg-slate-800/90 rounded px-1 py-0.5">
-              <div className="text-[4.5px] text-slate-400">PACKETS</div>
-              <div className="text-[6px] font-bold text-white">14.2k/s</div>
+              <div className="text-[4.5px] text-slate-400">SERVICES</div>
+              <div className="text-[6px] font-bold text-white">17 PORTS</div>
             </div>
             <div className="bg-slate-800/90 rounded px-1 py-0.5">
-              <div className="text-[4.5px] text-slate-400">THREATS</div>
-              <div className="text-[6px] font-bold text-emerald-400">0 BLOCKED</div>
+              <div className="text-[4.5px] text-slate-400">LOGS</div>
+              <div className="text-[6px] font-bold text-emerald-400">FERNET</div>
             </div>
           </div>
         </div>
@@ -202,11 +202,11 @@ function NetGuardMockup() {
       <div className="absolute right-0 bottom-2 w-[52px] h-[88px] rounded-[10px] bg-[#0B0F17] p-[3px] shadow-xl border border-white/15">
         <div className="w-full h-full rounded-[7px] bg-[#141C2B] p-1.5 flex flex-col justify-between text-left">
           <div>
-            <div className="text-[5px] font-bold text-emerald-400">SHIELD ON</div>
+            <div className="text-[5px] font-bold text-emerald-400">FIREWALL</div>
             <div className="mt-1 h-1.5 w-full rounded bg-slate-700 overflow-hidden">
               <div className="h-full w-4/5 bg-emerald-400 rounded" />
             </div>
-            <div className="mt-1 text-[4.5px] text-slate-300">12ms ping</div>
+            <div className="mt-1 text-[4.5px] text-slate-300">ufw / netsh</div>
           </div>
           <div className="space-y-1">
             <div className="h-2 rounded bg-slate-800 border-l-2 border-emerald-400" />
@@ -310,15 +310,15 @@ function MoonKnightMockup() {
       <div className="w-[56px] h-[102px] rounded-[11px] bg-[#0B0D14] p-[3px] shadow-xl border border-white/15 translate-x-4 translate-y-3 rotate-[8deg]">
         <div className="w-full h-full rounded-[8px] bg-[#111524] p-1.5 flex flex-col justify-between text-left">
           <div>
-            <div className="text-[5px] font-bold text-white">AI CORE</div>
-            <div className="text-[4px] text-indigo-300">Context Ready</div>
+            <div className="text-[5px] font-bold text-white">LUNAR ICE</div>
+            <div className="text-[4px] text-indigo-300">ISRO Hackathon</div>
           </div>
-          <div className="w-7 h-7 mx-auto rounded-full border-2 border-indigo-400/70 flex items-center justify-center">
-            <span className="text-[6px] font-bold text-indigo-200">98%</span>
+          <div className="w-7 h-7 mx-auto rounded-full border-2 border-sky-300/80 flex items-center justify-center">
+            <span className="text-[5.5px] font-bold text-sky-200">ICE</span>
           </div>
           <div className="space-y-1">
             <div className="h-1.5 rounded bg-slate-700" />
-            <div className="h-1.5 w-3/4 rounded bg-indigo-400/70" />
+            <div className="h-1.5 w-3/4 rounded bg-sky-400/70" />
           </div>
         </div>
       </div>

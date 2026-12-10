@@ -8,6 +8,7 @@ import {
   Copy,
   Layers,
   MapPin,
+  Phone,
   Sparkles,
   Terminal,
 } from 'lucide-react';
@@ -256,8 +257,12 @@ export function CaseStudiesSection({
                   >
                     <a
                       href={link.href}
-                      target={link.id === 'email' ? undefined : '_blank'}
-                      rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
+                      target={link.id === 'email' || link.id === 'phone' ? undefined : '_blank'}
+                      rel={
+                        link.id === 'email' || link.id === 'phone'
+                          ? undefined
+                          : 'noopener noreferrer'
+                      }
                       className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-[#1E1E1E] hover:text-[#2A57D8] transition-colors"
                     >
                       {link.id === 'github' && (
@@ -265,6 +270,7 @@ export function CaseStudiesSection({
                       )}
                       {link.id === 'linkedin' && <LinkedInBadgeIcon className="w-3.5 h-3.5" />}
                       {link.id === 'email' && <GmailBadgeIcon className="w-3.5 h-3.5" />}
+                      {link.id === 'phone' && <Phone className="w-3.5 h-3.5 text-[#2A57D8]" />}
                       <span>{link.label}</span>
                     </a>
                     {link.copyValue && (

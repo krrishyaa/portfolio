@@ -7,7 +7,7 @@ import {
   useTransform,
   useVelocity,
 } from 'framer-motion';
-import { Check, Copy, Download, Eye, MapPin } from 'lucide-react';
+import { Check, Copy, Download, Eye, MapPin, Phone } from 'lucide-react';
 import {
   BIO_TEXT,
   CONTACT_LINKS,
@@ -344,6 +344,9 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                         )}
                         {link.id === 'linkedin' && <LinkedInBadgeIcon className="w-4 h-4 shrink-0" />}
                         {link.id === 'email' && <GmailBadgeIcon className="w-4 h-4 shrink-0" />}
+                        {link.id === 'phone' && (
+                          <Phone className="w-4 h-4 text-[#2A57D8] shrink-0" />
+                        )}
                         {link.id === 'location' && (
                           <MapPin className="w-4 h-4 text-[#374151] shrink-0" />
                         )}
@@ -352,8 +355,14 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                           <div className="flex items-center gap-1.5 min-w-0">
                             <a
                               href={link.href}
-                              target={link.id === 'email' ? undefined : '_blank'}
-                              rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
+                              target={
+                                link.id === 'email' || link.id === 'phone' ? undefined : '_blank'
+                              }
+                              rel={
+                                link.id === 'email' || link.id === 'phone'
+                                  ? undefined
+                                  : 'noopener noreferrer'
+                              }
                               className="text-[#222222] hover:text-[#2A57D8] transition-colors truncate font-medium"
                             >
                               {link.label}

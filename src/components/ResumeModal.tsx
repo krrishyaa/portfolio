@@ -6,9 +6,9 @@ import {
   RESUME_EXPERIENCE,
   RESUME_HACKATHONS_AND_CERTS,
   RESUME_PROJECTS,
+  RESUME_SKILL_GROUPS,
   RESUME_SUMMARY,
   RESUME_TAGLINE,
-  SKILL_GROUPS,
 } from '../data/portfolioData';
 import { triggerResumeDownload } from '../utils/generateResumePdf';
 
@@ -151,7 +151,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   Technical Skills
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-y-1 gap-x-4">
-                  {SKILL_GROUPS.map((g) => (
+                  {RESUME_SKILL_GROUPS.map((g) => (
                     <div key={g.label} className="contents">
                       <div className="font-bold text-[#111827]">{g.label}:</div>
                       <div>{g.items}</div>

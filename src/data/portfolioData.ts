@@ -75,20 +75,18 @@ export const BIO_TEXT =
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     role: 'AI/ML Intern',
-    org: 'UptoSkills (Remote)',
-    periodAndSummary:
-      'Jul 2026 – Oct 2026: Automated HR document-generation workflows, ILMS REST APIs & internal LLM docs chatbot.',
+    org: 'UptoSkills',
+    periodAndSummary: 'Jul 2026 – Oct 2026: HR automation workflows & LMS AI chatbot.',
   },
   {
-    role: 'Artificial Intelligence Trainee',
+    role: 'AI Trainee',
     org: 'Samsung Innovation Campus',
-    periodAndSummary:
-      'Oct 2025 – Mar 2026: Applied Artificial Intelligence & Machine Learning certification program.',
+    periodAndSummary: 'Oct 2025 – Mar 2026: Applied AI & ML engineering.',
   },
   {
-    role: 'B.Tech in Computer Science & Engineering',
-    org: 'SIET, Nilokheri',
-    periodAndSummary: 'Aug 2023 – May 2027 (Expected): State Institute of Engineering & Technology.',
+    role: 'Full-Stack & Backend Builder',
+    org: '',
+    periodAndSummary: 'Ongoing: Systems, APIs & AI apps.',
   },
 ];
 
@@ -106,6 +104,17 @@ export const RESUME_EXPERIENCE: ResumeExperienceEntry[] = [
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
+  { label: 'Languages', items: 'Python, C++, JavaScript, SQL' },
+  { label: 'Frameworks', items: 'Django, FastAPI, Flask' },
+  { label: 'Databases', items: 'PostgreSQL, SQLite, Supabase' },
+  { label: 'Tools', items: 'Git, GitHub, Postman, Linux' },
+  {
+    label: 'Engineering',
+    items: 'Backend, Full-Stack, APIs, DB Design, AI & Automation',
+  },
+];
+
+export const RESUME_SKILL_GROUPS: SkillGroup[] = [
   {
     label: 'Languages',
     items: 'Python, C++, TypeScript, JavaScript, SQL, HTML5, CSS3',
@@ -151,7 +160,7 @@ export const CONTACT_LINKS: ContactLink[] = [
   },
   {
     id: 'location',
-    label: 'Ambala, India',
+    label: 'India',
   },
 ];
 

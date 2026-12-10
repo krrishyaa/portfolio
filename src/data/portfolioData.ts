@@ -202,7 +202,7 @@ export const RESUME_HACKATHONS_AND_CERTS: { label: string; detail: string }[] = 
   {
     label: 'Hackathon Builds – Zuup & ISRO / Hack2Skill',
     detail:
-      'Architected CivicOS (multi-agent smart-city emergency routing AI using traffic, weather, and hospital data) at Far Away Hackathon (Zuup) and MoonKnight (lunar ice-detection AI prototype) at Bharatiya Antariksh Hackathon (ISRO).',
+      'Architected CivicOS (multi-agent smart-city emergency routing AI using traffic, weather, and hospital data) at Far Away Hackathon (Zuup) and a lunar ice-detection AI prototype at Bharatiya Antariksh Hackathon (ISRO).',
   },
   {
     label: 'Certifications & Events',

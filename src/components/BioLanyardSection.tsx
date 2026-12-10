@@ -275,7 +275,7 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
               </p>
             </motion.div>
 
-            {/* 3-Column Resume Snapshot */}
+            {/* 2-Column Snapshot: EXPERIENCE + CONTACT & TOOLKIT */}
             <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-y-7 md:gap-y-0">
               {/* Column 1: EXPERIENCE */}
               <motion.div
@@ -283,19 +283,19 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.45, delay: 0.05 }}
-                className="md:col-span-4 md:pr-5 md:border-r md:border-[#DFDDD4]"
+                className="md:col-span-6 md:pr-6 md:border-r md:border-[#DFDDD4]"
               >
                 <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-3.5">
-                  EXPERIENCE
+                  EXPERIENCE &amp; EDUCATION
                 </h3>
                 <div className="space-y-3.5">
                   {EXPERIENCE_ITEMS.map((item) => (
                     <div key={item.role}>
-                      <div className="text-[12px] font-bold text-[#141414] leading-snug">
+                      <div className="text-[12.5px] font-bold text-[#141414] leading-snug">
                         {item.role}
                         {item.org ? ` — ${item.org}` : ''}
                       </div>
-                      <p className="mt-0.5 text-[11px] leading-[1.45] text-[#4A4A4A]">
+                      <p className="mt-0.5 text-[11.5px] leading-[1.5] text-[#4A4A4A]">
                         {item.periodAndSummary}
                       </p>
                     </div>
@@ -303,42 +303,21 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                 </div>
               </motion.div>
 
-              {/* Column 2: SKILLS */}
+              {/* Column 2: CONTACT & TOOLKIT */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.45, delay: 0.12 }}
-                className="md:col-span-4 md:px-5 md:border-r md:border-[#DFDDD4]"
-              >
-                <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-3.5">
-                  SKILLS
-                </h3>
-                <div className="space-y-2.5">
-                  {SKILL_GROUPS.map((group) => (
-                    <p key={group.label} className="text-[11.5px] leading-[1.45] text-[#3A3A3A]">
-                      <strong className="font-bold text-[#141414]">{group.label}:</strong>{' '}
-                      {group.items}
-                    </p>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Column 3: CONTACT & TOOLKIT */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, delay: 0.18 }}
-                className="md:col-span-4 md:pl-5 flex flex-col gap-4"
+                className="md:col-span-6 md:pl-6 flex flex-col justify-between gap-5"
               >
                 <div>
-                  <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-3">
+                  <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-3.5">
                     CONTACT
                   </h3>
-                  <ul className="space-y-2">
+                  <ul className="space-y-2.5">
                     {CONTACT_LINKS.map((link) => (
-                      <li key={link.id} className="flex items-center gap-2 text-[11.5px]">
+                      <li key={link.id} className="flex items-center gap-2.5 text-[12px]">
                         {link.id === 'github' && (
                           <GitHubOctocatIcon className="w-4 h-4 text-[#141414] shrink-0" />
                         )}
@@ -363,7 +342,7 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                                   ? undefined
                                   : 'noopener noreferrer'
                               }
-                              className="text-[#222222] hover:text-[#2A57D8] transition-colors truncate font-medium"
+                              className="text-[#222222] hover:text-[#2A57D8] transition-colors font-medium"
                             >
                               {link.label}
                             </a>
@@ -392,7 +371,7 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
                 </div>
 
                 {/* TOOLKIT Row — positioned cleanly right after Contact */}
-                <div className="pt-2.5 border-t border-[#E6E3DA]">
+                <div className="pt-3 border-t border-[#E6E3DA]">
                   <h3 className="font-space font-extrabold text-[13px] tracking-[0.06em] uppercase text-[#141414] mb-1.5">
                     TOOLKIT
                   </h3>
@@ -402,6 +381,50 @@ export function BioLanyardSection({ onOpenResumePreview }: BioLanyardSectionProp
             </div>
           </div>
         </div>
+
+        {/* Clean, Professional Technical Skills Matrix */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="mt-10 pt-8 border-t border-[#E3DFD6]"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
+            <h3 className="font-space font-extrabold text-[13px] tracking-[0.08em] uppercase text-[#141414]">
+              TECHNICAL SKILLS
+            </h3>
+            <span className="text-[11px] font-medium text-[#5A5A5A]">
+              Core languages, frameworks, data layers &amp; security/AI tooling
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {SKILL_GROUPS.map((group) => {
+              const tags = group.items.split(',').map((s) => s.trim()).filter(Boolean);
+              return (
+                <div
+                  key={group.label}
+                  className="rounded-xl bg-white/80 border border-[#E5E2D9] p-4 shadow-[0_2px_10px_rgba(18,18,18,0.025)]"
+                >
+                  <div className="font-space font-bold text-[11px] uppercase tracking-[0.1em] text-[#2A57D8] mb-2.5">
+                    {group.label}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-md bg-[#F7F6F2] border border-[#E2DFD7] text-[11.5px] font-medium text-[#1F2937]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, X } from 'lucide-react';
+import { Download, ExternalLink, X } from 'lucide-react';
 import {
   EDUCATION_INFO,
   RESUME_CONTACT_LINE,
@@ -37,71 +37,83 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 320, damping: 26 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl max-h-[86vh] overflow-y-auto rounded-2xl bg-white border border-[#E2DFD7] shadow-2xl p-6 sm:p-8 text-left"
+            className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-2xl bg-white border border-[#E2DFD7] shadow-2xl p-6 sm:p-9 text-left"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#ECE9E0] pb-4">
-              <div>
-                <h2 className="font-space font-extrabold text-2xl text-[#141414]">KRRISH</h2>
-                <p className="text-xs font-bold text-[#2A57D8] uppercase tracking-wider mt-0.5">
-                  {RESUME_TAGLINE}
-                </p>
-                <p className="text-[11px] sm:text-xs text-[#555555] mt-1">{RESUME_CONTACT_LINE}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={triggerResumeDownload}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2A57D8] text-white text-xs font-semibold hover:bg-[#1E44B8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  Save PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close resume preview"
-                  className="w-8 h-8 rounded-full border border-[#E2DFD7] flex items-center justify-center text-[#555555] hover:text-[#141414] cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+            {/* Top Action Bar */}
+            <div className="flex items-center justify-end gap-2 mb-4">
+              <a
+                href="/Krrish_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D4D0C5] text-[#1E3A5F] text-xs font-semibold hover:border-[#2A57D8] hover:text-[#2A57D8] transition-colors whitespace-nowrap shrink-0"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Open PDF
+              </a>
+              <button
+                type="button"
+                onClick={triggerResumeDownload}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2A57D8] text-white text-xs font-semibold hover:bg-[#1E44B8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Save PDF
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close resume preview"
+                className="w-8 h-8 rounded-full border border-[#E2DFD7] flex items-center justify-center text-[#555555] hover:text-[#141414] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            <div className="mt-5 space-y-4 text-xs sm:text-[13px] text-[#333333]">
-              <div>
-                <h3 className="font-space font-extrabold text-xs uppercase tracking-wider text-[#2A57D8] mb-1.5">
+            {/* Exact Centered Resume Sheet */}
+            <div className="text-center pb-3">
+              <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">KRRISH</h2>
+              <p className="text-xs sm:text-[13px] font-bold text-[#1E3A5F] mt-0.5">
+                {RESUME_TAGLINE}
+              </p>
+              <p className="text-[11px] sm:text-xs text-[#374151] mt-1">{RESUME_CONTACT_LINE}</p>
+            </div>
+
+            <div className="mt-3 space-y-4 text-xs sm:text-[12.5px] leading-relaxed text-[#1F2937]">
+              <section>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-[#475569] pb-0.5 mb-1.5">
                   Summary
                 </h3>
-                <p className="leading-relaxed">{RESUME_SUMMARY}</p>
-              </div>
+                <p>{RESUME_SUMMARY}</p>
+              </section>
 
-              <div>
-                <h3 className="font-space font-extrabold text-xs uppercase tracking-wider text-[#2A57D8] mb-1.5">
+              <section>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-[#475569] pb-0.5 mb-1.5">
                   Education
                 </h3>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-bold text-[#141414]">{EDUCATION_INFO.institution}</span>
-                  <span className="text-xs font-semibold text-[#555555]">
+                  <span className="font-bold text-[#111827]">{EDUCATION_INFO.institution}</span>
+                  <span className="text-xs font-bold italic text-[#111827]">
                     {EDUCATION_INFO.period}
                   </span>
                 </div>
-                <div className="text-[#444444]">{EDUCATION_INFO.degree}</div>
-              </div>
+                <div className="italic text-[#374151]">{EDUCATION_INFO.degree}</div>
+              </section>
 
-              <div>
-                <h3 className="font-space font-extrabold text-xs uppercase tracking-wider text-[#2A57D8] mb-1.5">
+              <section>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-[#475569] pb-0.5 mb-1.5">
                   Experience
                 </h3>
                 <div className="space-y-2.5">
                   {RESUME_EXPERIENCE.map((item) => (
                     <div key={item.role}>
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="font-bold text-[#141414]">
-                          {item.role} | {item.org}
+                        <span>
+                          <strong className="text-[#111827]">{item.role}</strong> | {item.org}
                         </span>
-                        <span className="text-xs font-semibold text-[#555555]">{item.period}</span>
+                        <span className="text-xs font-bold italic text-[#111827]">
+                          {item.period}
+                        </span>
                       </div>
-                      <ul className="mt-1 list-disc pl-4 space-y-1 text-[#444444]">
+                      <ul className="mt-1 list-disc pl-5 space-y-0.5">
                         {item.bullets.map((b) => (
                           <li key={b}>{b}</li>
                         ))}
@@ -109,22 +121,22 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                     </div>
                   ))}
                 </div>
-              </div>
+              </section>
 
-              <div>
-                <h3 className="font-space font-extrabold text-xs uppercase tracking-wider text-[#2A57D8] mb-2">
+              <section>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-[#475569] pb-0.5 mb-1.5">
                   Projects
                 </h3>
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {RESUME_PROJECTS.map((p) => (
                     <div key={p.name}>
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="font-bold text-[#141414]">
+                        <span className="font-bold text-[#111827]">
                           {p.name} – {p.subtitle}
                         </span>
-                        <span className="text-[11px] italic text-[#555555]">{p.tech}</span>
+                        <span className="text-[11px] italic text-[#374151]">{p.tech}</span>
                       </div>
-                      <ul className="mt-1 list-disc pl-4 space-y-0.5 text-[#444444]">
+                      <ul className="mt-1 list-disc pl-5 space-y-0.5">
                         {p.bullets.map((b) => (
                           <li key={b}>{b}</li>
                         ))}
@@ -132,33 +144,34 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                     </div>
                   ))}
                 </div>
-              </div>
+              </section>
 
-              <div>
-                <h3 className="font-space font-extrabold text-xs uppercase tracking-wider text-[#2A57D8] mb-1.5">
+              <section>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-[#475569] pb-0.5 mb-1.5">
                   Technical Skills
                 </h3>
-                <div className="space-y-1">
+                <div className="grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-y-1 gap-x-4">
                   {SKILL_GROUPS.map((g) => (
-                    <div key={g.label}>
-                      <strong className="text-[#141414]">{g.label}:</strong> {g.items}
+                    <div key={g.label} className="contents">
+                      <div className="font-bold text-[#111827]">{g.label}:</div>
+                      <div>{g.items}</div>
                     </div>
                   ))}
                 </div>
-              </div>
+              </section>
 
-              <div>
-                <h3 className="font-space font-extrabold text-xs uppercase tracking-wider text-[#2A57D8] mb-1.5">
+              <section>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-[#475569] pb-0.5 mb-1.5">
                   Hackathons, Competitions &amp; Certifications
                 </h3>
-                <ul className="list-disc pl-4 space-y-1">
+                <ul className="list-disc pl-5 space-y-1">
                   {RESUME_HACKATHONS_AND_CERTS.map((item) => (
                     <li key={item.label}>
-                      <strong className="text-[#141414]">{item.label}:</strong> {item.detail}
+                      <strong className="text-[#111827]">{item.label}:</strong> {item.detail}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </section>
             </div>
           </motion.div>
         </motion.div>

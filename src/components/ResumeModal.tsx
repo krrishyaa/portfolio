@@ -133,6 +133,16 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-bold text-[#111827]">
                           {p.name} – {p.subtitle}
+                          {p.liveUrl && (
+                            <a
+                              href={p.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ml-2 font-normal text-[#1E3A5F] underline hover:text-[#2A57D8]"
+                            >
+                              Live demo
+                            </a>
+                          )}
                         </span>
                         <span className="text-[11px] italic text-[#374151]">{p.tech}</span>
                       </div>

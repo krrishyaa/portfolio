@@ -32,6 +32,7 @@ export interface ProjectItem {
   highlights: string[];
   stack: string[];
   githubUrl: string;
+  liveUrl?: string;
 }
 
 export interface HackathonHighlight {
@@ -45,6 +46,7 @@ export interface ResumeProjectEntry {
   name: string;
   subtitle: string;
   tech: string;
+  liveUrl?: string;
   bullets: string[];
 }
 
@@ -169,6 +171,7 @@ export const RESUME_PROJECTS: ResumeProjectEntry[] = [
     name: 'DevSphere',
     subtitle: 'Private Developer Command Center',
     tech: 'Python, FastAPI, React, TypeScript, PostgreSQL, Supabase, Gemini',
+    liveUrl: 'https://devsphere-chi.vercel.app/',
     bullets: [
       'Architected an owner-scoped full-stack workspace using FastAPI, SQLAlchemy 2, Alembic, and PostgreSQL, authenticating Supabase JWTs via JWKS verification and enforcing database-level Row-Level Security (RLS) with composite ownership constraints.',
       'Implemented a read-only GitHub App integration and HMAC-SHA256 webhook pipeline with 1 MB payload bounds, idempotent delivery deduplication, and Fernet-encrypted OAuth installation token storage.',
@@ -190,6 +193,7 @@ export const RESUME_PROJECTS: ResumeProjectEntry[] = [
     name: 'SeatFlow',
     subtitle: 'Concurrent Venue & Seat Reservation Engine',
     tech: 'Python, Django, PostgreSQL, SQL, JavaScript, REST APIs',
+    liveUrl: 'https://seatflow-beryl.vercel.app',
     bullets: [
       'Designed an atomic seat-locking reservation workflow backed by PostgreSQL relational database locks and timed seat holds to prevent race conditions and double-allocation during peak concurrent bookings.',
       'Built an interactive multi-zone venue floor-map grid synchronized across desktop and mobile viewports for intuitive seat selection and live availability updates.',
@@ -245,6 +249,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Gemini'],
     githubUrl: 'https://github.com/krrishyaa/',
+    liveUrl: 'https://devsphere-chi.vercel.app/',
   },
   {
     id: 'seatflow',
@@ -269,6 +274,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ['Python', 'Django', 'PostgreSQL', 'SQL', 'JavaScript', 'REST APIs'],
     githubUrl: 'https://github.com/krrishyaa/',
+    liveUrl: 'https://seatflow-beryl.vercel.app',
   },
   {
     id: 'netguard',

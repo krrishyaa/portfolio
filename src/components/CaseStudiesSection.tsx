@@ -127,15 +127,28 @@ export function CaseStudiesSection({
                 <p className="mt-1 text-sm opacity-90 max-w-2xl">{activeProject.overview}</p>
               </div>
 
-              <a
-                href={activeProject.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141414] text-white text-xs font-bold hover:bg-[#2A57D8] transition-colors self-start sm:self-center"
-              >
-                View on GitHub
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              <div className="shrink-0 flex flex-wrap items-center gap-2 self-start sm:self-center">
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#141414] text-xs font-bold hover:bg-[#F3F4F6] transition-colors shadow-xs"
+                  >
+                    Live Demo
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                <a
+                  href={activeProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141414] text-white text-xs font-bold hover:bg-[#2A57D8] transition-colors"
+                >
+                  View on GitHub
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
 
             {/* Body Grid */}

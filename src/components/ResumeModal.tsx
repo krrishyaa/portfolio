@@ -140,7 +140,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                               rel="noopener noreferrer"
                               className="ml-2 font-normal text-[#1E3A5F] underline hover:text-[#2A57D8]"
                             >
-                              Live demo
+                              Live App
                             </a>
                           )}
                         </span>

@@ -171,7 +171,7 @@ export const RESUME_PROJECTS: ResumeProjectEntry[] = [
     name: 'DevSphere',
     subtitle: 'Private Developer Command Center',
     tech: 'Python, FastAPI, React, TypeScript, PostgreSQL, Supabase, Gemini',
-    liveUrl: 'https://devsphere-chi.vercel.app/',
+    liveUrl: 'https://devsphere-delta-roan.vercel.app/login',
     bullets: [
       'Architected an owner-scoped full-stack workspace using FastAPI, SQLAlchemy 2, Alembic, and PostgreSQL, authenticating Supabase JWTs via JWKS verification and enforcing database-level Row-Level Security (RLS) with composite ownership constraints.',
       'Implemented a read-only GitHub App integration and HMAC-SHA256 webhook pipeline with 1 MB payload bounds, idempotent delivery deduplication, and Fernet-encrypted OAuth installation token storage.',
@@ -249,7 +249,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Gemini'],
     githubUrl: 'https://github.com/krrishyaa/',
-    liveUrl: 'https://devsphere-chi.vercel.app/',
+    liveUrl: 'https://devsphere-delta-roan.vercel.app/login',
   },
   {
     id: 'seatflow',

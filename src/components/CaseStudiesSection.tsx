@@ -135,7 +135,7 @@ export function CaseStudiesSection({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#141414] text-xs font-bold hover:bg-[#F3F4F6] transition-colors shadow-xs"
                   >
-                    Live Demo
+                    Live App
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}

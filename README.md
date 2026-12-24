@@ -6,8 +6,8 @@ An interactive, single-page scrollable portfolio built with **React**, **TypeScr
 
 | Project | Focus | Links |
 | --- | --- | --- |
-| DevSphere | Private developer command center | [GitHub](https://github.com/krrishyaa/DevSphere) · [Live demo](https://devsphere-chi.vercel.app/) |
-| SeatFlow | Concurrent venue and seat reservations | [GitHub](https://github.com/krrishyaa/SeatFlow) · [Live demo](https://seatflow-beryl.vercel.app) |
+| DevSphere | Private developer command center | [GitHub](https://github.com/krrishyaa/DevSphere) · [Live App](https://devsphere-delta-roan.vercel.app/login) |
+| SeatFlow | Concurrent venue and seat reservations | [GitHub](https://github.com/krrishyaa/SeatFlow) · [Live App](https://seatflow-beryl.vercel.app) |
 
 ---
 

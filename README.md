@@ -2,6 +2,13 @@
 
 An interactive, single-page scrollable portfolio built with **React**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. Designed around a clean editorial off-white & cobalt-blue aesthetic with physics-driven UI details, bespoke illustrations, and interactive project case studies.
 
+## Featured projects
+
+| Project | Focus | Links |
+| --- | --- | --- |
+| DevSphere | Private developer command center | [GitHub](https://github.com/krrishyaa/DevSphere) · [Live demo](https://devsphere-chi.vercel.app/) |
+| SeatFlow | Concurrent venue and seat reservations | [GitHub](https://github.com/krrishyaa/SeatFlow) · [Live demo](https://seatflow-beryl.vercel.app) |
+
 ---
 
 ## Highlights & Features

@@ -183,6 +183,7 @@ export const RESUME_PROJECTS: ResumeProjectEntry[] = [
     name: 'NetGuard',
     subtitle: 'Local Network Security & Vulnerability Scanner',
     tech: 'Python, Django, Nmap, Fernet, Groq LLM, SQLite/PostgreSQL',
+    liveUrl: 'https://netguard-woad.vercel.app/',
     bullets: [
       'Engineered a local network auditing platform using Nmap ARP/ping discovery, MAC vendor OUI lookup, and targeted TCP port scanning across 17 critical services (SMB, RDP, SSH, Telnet, MySQL, Redis, MongoDB) with OS inference and risk scoring.',
       'Hardened telemetry persistence using Fernet symmetric encryption for scan logs at rest, PBKDF2 credential hashing, CSRF protection, and strict private/loopback IP validation to prevent public-network misuse.',
@@ -299,6 +300,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ['Python', 'Django', 'Nmap', 'Fernet', 'Groq LLM', 'SQLite/PostgreSQL'],
     githubUrl: 'https://github.com/krrishyaa/',
+    liveUrl: 'https://netguard-woad.vercel.app/',
   },
   {
     id: 'civicos',
